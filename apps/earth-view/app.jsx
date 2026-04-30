@@ -6,11 +6,10 @@ const { useEffect, useRef, useState } = React;
 // 0 = paused; 1 = real-time; up to ~1 week per second for a "watch the sky spin" view.
 const SPEEDS = [
   { value: '0',       label: 'Pause' },
-  { value: '1',       label: '1×' },
+  { value: '1',       label: 'Real-time' },
   { value: '60',      label: '1 min/s' },
   { value: '3600',    label: '1 hr/s' },
   { value: '86400',   label: '1 day/s' },
-  { value: '604800',  label: '1 wk/s' },
 ];
 
 function fmtDate(d) {
@@ -28,8 +27,20 @@ function App() {
     "showEcliptic": true,
     "showBelowHorizon": true,
     "showStarfield": true,
+    "showYouAreHere": true,
+    "tilt": 22,
     "speed": 0
   }/*EDITMODE-END*/);
+  // Tiny first-run onboarding card. Persisted so a returning visitor doesn't
+  // see it again — the goal is one helpful sentence, not a permanent legend.
+  const [showHint, setShowHint] = useState(() => {
+    try { return !localStorage.getItem('ev-hint-dismissed'); }
+    catch (e) { return true; }
+  });
+  const dismissHint = () => {
+    setShowHint(false);
+    try { localStorage.setItem('ev-hint-dismissed', '1'); } catch (e) {}
+  };
   const [tweaksCollapsed, setTweaksCollapsed] = useState(false);
   const speedRef = useRef(tweaks.speed);
   speedRef.current = tweaks.speed;
@@ -82,7 +93,20 @@ function App() {
         showEcliptic={tweaks.showEcliptic}
         showBelowHorizon={tweaks.showBelowHorizon}
         showStarfield={tweaks.showStarfield}
+        showYouAreHere={tweaks.showYouAreHere}
+        tilt={tweaks.tilt}
       />
+
+      {showHint && location && (
+        <div className="ev-hint" role="note">
+          <div className="ev-hint-dot" aria-hidden="true"></div>
+          <div className="ev-hint-body">
+            <strong>You’re standing here, looking up.</strong>
+            <span> The horizon ring is what you’d see if you spun in place — anything inside it is in your sky right now.</span>
+          </div>
+          <button className="ev-hint-close" onClick={dismissHint} aria-label="Dismiss">×</button>
+        </div>
+      )}
 
       <div className="ev-clock">
         <button className="ev-clock-btn" onClick={() => stepBy(-3600)} title="−1 hour">‹‹</button>
@@ -120,6 +144,20 @@ function App() {
             <TweakToggle label="Starfield"
               value={tweaks.showStarfield}
               onChange={(v) => setTweak('showStarfield', v)} />
+            <TweakToggle label="You-are-here pulse"
+              value={tweaks.showYouAreHere}
+              onChange={(v) => setTweak('showYouAreHere', v)} />
+          </TweakSection>
+          <TweakSection label="Camera tilt">
+            <TweakRadio
+              value={String(tweaks.tilt)}
+              options={[
+                { value: '0',  label: 'Flat' },
+                { value: '22', label: 'Tilt' },
+                { value: '40', label: 'Lean' },
+              ]}
+              onChange={(v) => setTweak('tilt', Number(v))}
+            />
           </TweakSection>
           <TweakSection label="Speed">
             <TweakRadio

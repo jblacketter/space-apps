@@ -1,46 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
     <radialGradient id="bg" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#0a1220"/>
-      <stop offset="70%" stop-color="#04060c"/>
-      <stop offset="100%" stop-color="#02030a"/>
+      <stop offset="0%" stop-color="#0a1220"></stop>
+      <stop offset="70%" stop-color="#04060c"></stop>
+      <stop offset="100%" stop-color="#02030a"></stop>
     </radialGradient>
     <radialGradient id="dome" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#04060c"/>
-      <stop offset="100%" stop-color="#0a1422"/>
+      <stop offset="0%" stop-color="#04060c"></stop>
+      <stop offset="100%" stop-color="#0a1422"></stop>
     </radialGradient>
     <radialGradient id="moonGlow">
-      <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#ffd86b" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.85"></stop>
+      <stop offset="100%" stop-color="#ffd86b" stop-opacity="0"></stop>
     </radialGradient>
   </defs>
 
-  <!-- background -->
-  <rect width="1200" height="630" fill="url(#bg)"/>
+  
+  <rect width="1200" height="630" fill="url(#bg)"></rect>
 
-  <!-- sky dome (left side) -->
+  
   <g transform="translate(380, 315)">
-    <circle r="270" fill="url(#dome)"/>
+    <circle r="270" fill="url(#dome)"></circle>
 
-    <!-- altitude rings (60° and 30°) -->
-    <circle r="180" fill="none" stroke="#7a8698" stroke-opacity="0.22" stroke-width="1"/>
-    <circle r="90"  fill="none" stroke="#7a8698" stroke-opacity="0.22" stroke-width="1"/>
+    
+    <circle r="180" fill="none" stroke="#7a8698" stroke-opacity="0.22" stroke-width="1"></circle>
+    <circle r="90" fill="none" stroke="#7a8698" stroke-opacity="0.22" stroke-width="1"></circle>
 
-    <!-- meridian lines every 45° -->
+    
     <g stroke="#7a8698" stroke-opacity="0.18" stroke-width="1">
-      <line x1="0" y1="-270" x2="0" y2="270"/>
-      <line x1="-270" y1="0" x2="270" y2="0"/>
-      <line x1="-191" y1="-191" x2="191" y2="191"/>
-      <line x1="191" y1="-191" x2="-191" y2="191"/>
+      <line x1="0" y1="-270" x2="0" y2="270"></line>
+      <line x1="-270" y1="0" x2="270" y2="0"></line>
+      <line x1="-191" y1="-191" x2="191" y2="191"></line>
+      <line x1="191" y1="-191" x2="-191" y2="191"></line>
     </g>
 
-    <!-- ecliptic dashed arc -->
-    <path d="M -250,70 Q 0,-200 250,70" fill="none" stroke="#ffc878" stroke-opacity="0.6" stroke-width="2.5" stroke-dasharray="7 7"/>
+    
+    <path d="M -250,70 Q 0,-200 250,70" fill="none" stroke="#ffc878" stroke-opacity="0.6" stroke-width="2.5" stroke-dasharray="7 7"></path>
 
-    <!-- horizon ring -->
-    <circle r="270" fill="none" stroke="#b4c8dc" stroke-opacity="0.75" stroke-width="2.5"/>
+    
+    <circle r="270" fill="none" stroke="#b4c8dc" stroke-opacity="0.75" stroke-width="2.5"></circle>
 
-    <!-- cardinals -->
+    
     <g font-family="Menlo, ui-monospace, monospace" font-weight="700" font-size="26" text-anchor="middle">
       <text x="0" y="-292" fill="#ffd86b">N</text>
       <text x="-292" y="9" fill="#9aa6b8">E</text>
@@ -48,75 +48,75 @@
       <text x="292" y="9" fill="#9aa6b8">W</text>
     </g>
 
-    <!-- moon -->
-    <circle cx="-110" cy="-100" r="48" fill="url(#moonGlow)"/>
-    <circle cx="-110" cy="-100" r="11" fill="#fff7d6"/>
+    
+    <circle cx="-110" cy="-100" r="48" fill="url(#moonGlow)"></circle>
+    <circle cx="-110" cy="-100" r="11" fill="#fff7d6"></circle>
 
-    <!-- bright stars (with halos) -->
+    
     <g fill="#ffffff">
-      <!-- Sirius-class -->
-      <circle cx="95" cy="-15" r="14" opacity="0.18"/>
-      <circle cx="95" cy="-15" r="4"/>
-      <!-- another bright -->
-      <circle cx="40" cy="-130" r="11" opacity="0.16"/>
-      <circle cx="40" cy="-130" r="3.2"/>
-      <!-- another -->
-      <circle cx="170" cy="-60" r="10" opacity="0.15"/>
-      <circle cx="170" cy="-60" r="2.8"/>
-      <!-- another -->
-      <circle cx="-180" cy="40" r="10" opacity="0.14"/>
-      <circle cx="-180" cy="40" r="2.7"/>
+      
+      <circle cx="95" cy="-15" r="14" opacity="0.18"></circle>
+      <circle cx="95" cy="-15" r="4"></circle>
+      
+      <circle cx="40" cy="-130" r="11" opacity="0.16"></circle>
+      <circle cx="40" cy="-130" r="3.2"></circle>
+      
+      <circle cx="170" cy="-60" r="10" opacity="0.15"></circle>
+      <circle cx="170" cy="-60" r="2.8"></circle>
+      
+      <circle cx="-180" cy="40" r="10" opacity="0.14"></circle>
+      <circle cx="-180" cy="40" r="2.7"></circle>
     </g>
 
-    <!-- mid-bright stars -->
+    
     <g fill="#ffffff" opacity="0.85">
-      <circle cx="120" cy="-160" r="2"/>
-      <circle cx="200" cy="40" r="1.9"/>
-      <circle cx="60" cy="60" r="1.8"/>
-      <circle cx="-60" cy="-160" r="2"/>
-      <circle cx="-220" cy="-50" r="1.8"/>
-      <circle cx="-50" cy="100" r="1.8"/>
-      <circle cx="160" cy="120" r="1.7"/>
-      <circle cx="-130" cy="170" r="1.7"/>
-      <circle cx="220" cy="-150" r="1.7"/>
-      <!-- Orion's belt: three in a row -->
-      <circle cx="-25" cy="-15" r="1.8"/>
-      <circle cx="-7"  cy="-10" r="1.8"/>
-      <circle cx="11"  cy="-5"  r="1.8"/>
+      <circle cx="120" cy="-160" r="2"></circle>
+      <circle cx="200" cy="40" r="1.9"></circle>
+      <circle cx="60" cy="60" r="1.8"></circle>
+      <circle cx="-60" cy="-160" r="2"></circle>
+      <circle cx="-220" cy="-50" r="1.8"></circle>
+      <circle cx="-50" cy="100" r="1.8"></circle>
+      <circle cx="160" cy="120" r="1.7"></circle>
+      <circle cx="-130" cy="170" r="1.7"></circle>
+      <circle cx="220" cy="-150" r="1.7"></circle>
+      
+      <circle cx="-25" cy="-15" r="1.8"></circle>
+      <circle cx="-7" cy="-10" r="1.8"></circle>
+      <circle cx="11" cy="-5" r="1.8"></circle>
     </g>
 
-    <!-- faint scatter -->
+    
     <g fill="#ffffff" opacity="0.55">
-      <circle cx="-200" cy="-180" r="1.1"/>
-      <circle cx="100" cy="190"  r="1.2"/>
-      <circle cx="-90" cy="210"  r="1.1"/>
-      <circle cx="240" cy="-30"  r="1.1"/>
-      <circle cx="-240" cy="120" r="1.1"/>
-      <circle cx="0"   cy="-240" r="1.3"/>
-      <circle cx="180" cy="-220" r="1.1"/>
-      <circle cx="-160" cy="-110" r="1.1"/>
-      <circle cx="80"  cy="-220" r="1.1"/>
-      <circle cx="-30" cy="240"  r="1.1"/>
-      <circle cx="240" cy="160"  r="1.1"/>
-      <circle cx="-220" cy="-220" r="1.1"/>
-      <circle cx="-110" cy="-220" r="1.0"/>
-      <circle cx="220"  cy="220" r="1.0"/>
+      <circle cx="-200" cy="-180" r="1.1"></circle>
+      <circle cx="100" cy="190" r="1.2"></circle>
+      <circle cx="-90" cy="210" r="1.1"></circle>
+      <circle cx="240" cy="-30" r="1.1"></circle>
+      <circle cx="-240" cy="120" r="1.1"></circle>
+      <circle cx="0" cy="-240" r="1.3"></circle>
+      <circle cx="180" cy="-220" r="1.1"></circle>
+      <circle cx="-160" cy="-110" r="1.1"></circle>
+      <circle cx="80" cy="-220" r="1.1"></circle>
+      <circle cx="-30" cy="240" r="1.1"></circle>
+      <circle cx="240" cy="160" r="1.1"></circle>
+      <circle cx="-220" cy="-220" r="1.1"></circle>
+      <circle cx="-110" cy="-220" r="1.0"></circle>
+      <circle cx="220" cy="220" r="1.0"></circle>
     </g>
   </g>
 
-  <!-- title (right side) -->
+  
   <g transform="translate(770, 245)">
-    <!-- diamond mark -->
+    
     <g transform="translate(20, -8)">
-      <polygon points="0,-18 16,0 0,18 -16,0" fill="none" stroke="#ffd86b" stroke-width="2.5"/>
-      <polygon points="0,-8 8,0 0,8 -8,0" fill="#ffd86b"/>
+      <polygon points="0,-18 16,0 0,18 -16,0" fill="none" stroke="#ffd86b" stroke-width="2.5"></polygon>
+      <polygon points="0,-8 8,0 0,8 -8,0" fill="#ffd86b"></polygon>
     </g>
     <text x="60" y="6" font-family="Menlo, ui-monospace, monospace" font-size="46" letter-spacing="6" font-weight="700" fill="#e8eef7">EARTH VIEW</text>
 
     <text x="0" y="68" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#7fd6ff" letter-spacing="1.5">solar system from</text>
     <text x="0" y="102" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#7fd6ff" letter-spacing="1.5">where you stand</text>
 
-    <line x1="0" y1="138" x2="380" y2="138" stroke="#7a8698" stroke-opacity="0.4" stroke-width="1"/>
+    <line x1="0" y1="138" x2="380" y2="138" stroke="#7a8698" stroke-opacity="0.4" stroke-width="1"></line>
 
     <text x="0" y="174" font-family="Menlo, ui-monospace, monospace" font-size="15" fill="#7a8698" letter-spacing="3.5">ALT / AZ  ·  BRIGHT STARS</text>
     <text x="0" y="200" font-family="Menlo, ui-monospace, monospace" font-size="15" fill="#7a8698" letter-spacing="3.5">ECLIPTIC  ·  TIME SCRUB</text>
