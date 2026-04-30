@@ -1,0 +1,5 @@
+.DS_Store
+.venv/
+.idea/
+node_modules/
+*.zip

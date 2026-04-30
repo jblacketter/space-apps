@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth View · Solar System From Where You Stand</title>
+<meta name="description" content="Stand at any address on Earth and watch the Sun, Moon, and planets move across your local sky. Real bright-star catalog, ecliptic line, and smooth time-scrub playback.">
+
+<!-- Open Graph (Facebook, LinkedIn, iMessage, WhatsApp) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earth-night-view.netlify.app/">
+<meta property="og:title" content="Earth View · Solar System From Where You Stand">
+<meta property="og:description" content="Stand at any address on Earth and watch the Sun, Moon, and planets move across your local sky. Real bright-star catalog, ecliptic line, and smooth time-scrub playback.">
+<meta property="og:image" content="https://earth-night-view.netlify.app/og-thumbnail.png">
+<meta property="og:image:secure_url" content="https://earth-night-view.netlify.app/og-thumbnail.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sky-dome diagram with cardinal points N/E/S/W, the moon glowing near the eastern horizon, scattered bright stars, and a dashed ecliptic arc — labeled Earth View">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Earth View · Solar System From Where You Stand">
+<meta name="twitter:description" content="Stand anywhere on Earth and watch the Sun, Moon, planets, and bright stars move across your local sky.">
+<meta name="twitter:image" content="https://earth-night-view.netlify.app/og-thumbnail.png">
+
+<link rel="stylesheet" href="earth-view.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<!-- Vendored so the app works offline / when zipped -->
+<script src="astronomy.browser.js"></script>
+
+<script type="text/babel" src="bodies-data.jsx"></script>
+<script type="text/babel" src="stars-data.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="sky-view.jsx"></script>
+<script type="text/babel" src="location-panel.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
