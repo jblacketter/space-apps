@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Apps</title>
+<meta name="description" content="A small collection of interactive space and astronomy web apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05070d;
+    --bg-elev: #0c1018;
+    --border: #1c2433;
+    --border-hover: #3a4658;
+    --text: #e6ebf5;
+    --text-dim: #8a93a6;
+    --accent: #ffd86b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at top, rgba(91, 155, 213, 0.08), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(255, 216, 107, 0.04), transparent 60%),
+      var(--bg);
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  header {
+    margin-bottom: 48px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  .tagline {
+    color: var(--text-dim);
+    font-size: 16px;
+    margin: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+  .card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+  .thumb {
+    aspect-ratio: 1200 / 630;
+    background-size: cover;
+    background-position: center;
+    background-color: #000;
+    border-bottom: 1px solid var(--border);
+  }
+  .body {
+    padding: 16px 18px 18px;
+  }
+  .title {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.45;
+    margin: 0;
+  }
+  footer {
+    margin-top: 64px;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Space Apps</h1>
+    <p class="tagline">A small collection of interactive space and astronomy web apps.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="apps/solar-system/">
+      <div class="thumb" style="background-image: url('apps/solar-system/og-thumbnail.png')"></div>
+      <div class="body">
+        <p class="title">Solar System Explorer</p>
+        <p class="desc">A true-scale, interactive 3D model of the solar system. Pan, zoom, scrub time.</p>
+      </div>
+    </a>
+
+    <a class="card" href="apps/earth-view/">
+      <div class="thumb" style="background-image: url('apps/earth-view/og-thumbnail.png')"></div>
+      <div class="body">
+        <p class="title">Earth View</p>
+        <p class="desc">The night sky from anywhere on Earth — stars, planets, and bodies overhead.</p>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    Static, zero-build. Each app is its own folder under <code>apps/</code>.
+  </footer>
+</div>
+</body>
+</html>
