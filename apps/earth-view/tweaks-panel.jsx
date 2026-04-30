@@ -158,7 +158,11 @@ function useTweaks(defaults) {
 // flips off in lockstep; the host echoes __deactivate_edit_mode back which
 // is what actually hides the panel.
 function TweaksPanel({ title = 'Tweaks', children }) {
-  const [open, setOpen] = React.useState(false);
+  // Default closed inside the Claude editor (host opens us via message), but
+  // open by default on a standalone deploy where there's no host. We detect
+  // "no host" by the absence of a parent frame.
+  const isStandalone = typeof window !== 'undefined' && window.parent === window;
+  const [open, setOpen] = React.useState(isStandalone);
   const dragRef = React.useRef(null);
   const offsetRef = React.useRef({ x: 16, y: 16 });
   const PAD = 16;

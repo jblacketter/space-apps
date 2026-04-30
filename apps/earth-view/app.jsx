@@ -174,7 +174,11 @@ function App() {
       {tweaksCollapsed && (
         <button
           className="ev-tweaks-collapse-btn"
-          onClick={() => setTweaksCollapsed(false)}
+          onClick={() => {
+            setTweaksCollapsed(false);
+            // Tell the panel to open itself (works whether or not we're in a host).
+            window.postMessage({ type: '__activate_edit_mode' }, '*');
+          }}
           title="Show tweaks panel"
         >⚙ TWEAKS</button>
       )}
@@ -182,7 +186,10 @@ function App() {
         <button
           className="ev-tweaks-collapse-btn"
           style={{ right: 312, bottom: 24 }}
-          onClick={() => setTweaksCollapsed(true)}
+          onClick={() => {
+            setTweaksCollapsed(true);
+            window.postMessage({ type: '__deactivate_edit_mode' }, '*');
+          }}
           title="Hide tweaks panel"
         >▾ HIDE</button>
       )}
